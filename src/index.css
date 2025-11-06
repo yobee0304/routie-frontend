@@ -1,0 +1,51 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  color-scheme: light dark;
+  font-synthesis-weight: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* Brand (Logo Gradient) */
+  --brand-sky: #3BA8FF;
+  --brand-sky-mid: #5A8CFF;
+  --brand-sky-600: #7C5CFF;
+  /* Brand gradient (for backgrounds) */
+  --brand-gradient: linear-gradient(135deg, #3BA8FF 0%, #5A8CFF 60%, #7C5CFF 100%);
+  /* Brand gradient horizontal */
+  --brand-gradient-h: linear-gradient(90deg, #3BA8FF 0%, #5A8CFF 60%, #7C5CFF 100%);
+  /* Layout */
+  --sidebar-width: 280px;
+  --sidebar-collapsed-width: 56px;
+  /* Surfaces */
+  --surface: #ffffff;
+  --surface-2: #F5F9FF;
+  /* Text & Border */
+  --text: #0f172a;
+  --text-weak: #475569;
+  --border: #e2e8f0;
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  overflow-x: hidden;
+  overflow-y: hidden;
+}
+
+body {
+  font-family: 'Nunito', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  line-height: 1.5;
+  color: var(--text);
+  background: linear-gradient(180deg, var(--surface-2), #ffffff 40%);
+}
+
+.app {
+  display: grid;
+  place-items: center;
+  min-height: 100%;
+  gap: 0.5rem;
+}
+
