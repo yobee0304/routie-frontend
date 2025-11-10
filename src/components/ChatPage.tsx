@@ -42,7 +42,9 @@ export default function ChatPage(): JSX.Element {
   ], [])
 
   const [messages, setMessages] = useState<Message[]>(initialMessages)
-  const listRef = useRef<HTMLUListElement | null>(null)
+  const listRef = useRef<HTMLDivElement | null>(null)
+  const prevScrollHeightRef = useRef<number>(0)
+  const resizeObserverRef = useRef<ResizeObserver | null>(null)
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false)
   const inputRef = useRef<ChatInputRef | null>(null)
@@ -64,6 +66,11 @@ export default function ChatPage(): JSX.Element {
     const el = listRef.current
     if (!el) return
 
+    // 초기 scrollHeight 저장
+    if (prevScrollHeightRef.current === 0) {
+      prevScrollHeightRef.current = el.scrollHeight
+    }
+
     let lastScrollTop = el.scrollTop
     let scrollTimeout: number | null = null
     let wheelTimeout: number | null = null
@@ -72,9 +79,9 @@ export default function ChatPage(): JSX.Element {
       const scrollHeight = el.scrollHeight
       const scrollTop = el.scrollTop
       const clientHeight = el.clientHeight
-      // 최하단 감지 임계값을 더 넓게 설정 (100px)
+
       const distanceFromBottom = scrollHeight - scrollTop - clientHeight
-      return distanceFromBottom < 100
+      return distanceFromBottom <= 50
     }
 
     const handleScroll = () => {
@@ -171,39 +178,114 @@ export default function ChatPage(): JSX.Element {
     }
   }, [messages])
 
-  // 새 메시지가 추가될 때 자동 스크롤 (사용자가 맨 아래에 있을 때만)
+  // 새 메시지가 추가될 때 자동 스크롤
   useEffect(() => {
-    if (isUserScrolling) return
-    
     const el = listRef.current
     if (!el) return
     
-    // 최하단 감지 임계값을 더 넓게 설정 (100px)
-    const distanceFromBottom = el.scrollHeight - el.scrollTop - el.clientHeight
-    if (distanceFromBottom < 100) {
-      el.lastElementChild?.scrollIntoView({ behavior: 'smooth', block: 'end' })
-    }
+    // DOM 업데이트를 기다리기 위해 requestAnimationFrame 사용
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        const currentScrollHeight = el.scrollHeight
+        const distanceFromBottom = currentScrollHeight - el.scrollTop - el.clientHeight
+        
+        // 새 메시지가 추가되어 scrollHeight가 증가했는지 확인
+        const isNewMessageAdded = currentScrollHeight > prevScrollHeightRef.current
+        
+        if (isNewMessageAdded) {
+          // 새 메시지가 추가되었을 때
+          if (!isUserScrolling) {
+            // 사용자가 스크롤을 조작하지 않았으면 무조건 최하단으로 이동
+            el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' })
+          } else {
+            // 사용자가 스크롤을 조작 중이었지만, 최하단 근처에 있으면 자동 스크롤
+            if (distanceFromBottom < 100) {
+              el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' })
+            }
+          }
+        }
+        
+        prevScrollHeightRef.current = currentScrollHeight
+      })
+    })
   }, [messages, isUserScrolling])
 
   // 타이핑 애니메이션 중에도 스크롤이 따라가도록 주기적으로 체크 (사용자가 맨 아래에 있을 때만)
   useEffect(() => {
     if (isUserScrolling) return
 
+    let lastScrollHeight = 0
     const scrollInterval = setInterval(() => {
       const el = listRef.current
       if (!el) return
       
-      // 사용자가 맨 아래 근처에 있는지 확인 (100px 이내)
-      const distanceFromBottom = el.scrollHeight - el.scrollTop - el.clientHeight
-      if (distanceFromBottom < 100) {
-        const lastChild = el.lastElementChild
-        if (lastChild) {
-          lastChild.scrollIntoView({ behavior: 'auto', block: 'end' })
+      const currentScrollHeight = el.scrollHeight
+      const distanceFromBottom = currentScrollHeight - el.scrollTop - el.clientHeight
+      
+      // 높이가 변했거나 최하단 근처에 있으면 스크롤
+      const heightChanged = currentScrollHeight !== lastScrollHeight
+      if (heightChanged || distanceFromBottom < 100) {
+        if (distanceFromBottom < 100 || heightChanged) {
+          el.scrollTo({ top: currentScrollHeight, behavior: 'auto' })
         }
       }
+      
+      lastScrollHeight = currentScrollHeight
     }, 50)
 
     return () => clearInterval(scrollInterval)
+  }, [messages, isUserScrolling])
+
+  // 메시지 옵션/버튼 등으로 높이가 변할 때 자동으로 최하단 유지
+  useEffect(() => {
+    const el = listRef.current
+    if (!el || typeof ResizeObserver === 'undefined') {
+      return
+    }
+
+    // 기존 옵저버가 있다면 정리
+    resizeObserverRef.current?.disconnect()
+
+    const observer = new ResizeObserver(() => {
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          const container = listRef.current
+          if (!container) return
+
+          const currentScrollHeight = container.scrollHeight
+          const distanceFromBottom = currentScrollHeight - container.scrollTop - container.clientHeight
+          const hasExpanded = currentScrollHeight > prevScrollHeightRef.current
+
+          if (hasExpanded) {
+            if (!isUserScrolling) {
+              // 사용자가 스크롤을 조작하지 않았으면 무조건 최하단으로 이동
+              container.scrollTo({ top: currentScrollHeight, behavior: 'smooth' })
+            } else if (distanceFromBottom < 120) {
+              // 사용자가 스크롤 중이었지만 최하단 근처에 있으면 자동 스크롤
+              container.scrollTo({ top: currentScrollHeight, behavior: 'smooth' })
+            }
+          }
+
+          prevScrollHeightRef.current = currentScrollHeight
+        })
+      })
+    })
+
+    // 컨테이너와 모든 메시지 요소를 관찰
+    observer.observe(el)
+    const messageElements = el.querySelectorAll('.msg')
+    messageElements.forEach((msgEl) => {
+      observer.observe(msgEl)
+    })
+
+    resizeObserverRef.current = observer
+
+    return () => {
+      observer.disconnect()
+      if (resizeObserverRef.current === observer) {
+        resizeObserverRef.current = null
+      }
+    }
   }, [messages, isUserScrolling])
 
   function handleSend(text: string) {
@@ -452,8 +534,8 @@ DAY 4 | 디즈니 or 요코하마 (선택형 근교 일정)
           </button>
         </header>
 
-        <main className="chat__main">
-          <ul className="chat__list" ref={listRef}>
+        <main className="chat__main" ref={listRef}>
+          <ul className="chat__list">
             {messages.map((m) => (
               <ChatMessage 
                 key={m.id} 
