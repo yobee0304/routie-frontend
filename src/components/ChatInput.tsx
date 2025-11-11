@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect, useImperativeHandle, forwardRef } from 'react'
+import { PlusIcon, MicIcon, SendIcon } from './icons'
 
 export interface ChatInputProps {
   onSend: (text: string) => void
@@ -101,10 +102,7 @@ export const ChatInput = forwardRef<ChatInputRef, ChatInputProps>(({ onSend }, r
         className="chat__inputIcon chat__inputIcon--left" 
         aria-label="파일 첨부"
       >
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-          <line x1="12" y1="5" x2="12" y2="19"></line>
-          <line x1="5" y1="12" x2="19" y2="12"></line>
-        </svg>
+        <PlusIcon size={16} />
       </button>
       <textarea
         ref={textareaRef}
@@ -129,12 +127,7 @@ export const ChatInput = forwardRef<ChatInputRef, ChatInputProps>(({ onSend }, r
           className="chat__inputIcon" 
           aria-label="음성 입력"
         >
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
-            <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
-            <line x1="12" y1="19" x2="12" y2="23"></line>
-            <line x1="8" y1="23" x2="16" y2="23"></line>
-          </svg>
+          <MicIcon size={16} />
         </button>
         <button 
           className="chat__inputIcon chat__inputIcon--send" 
@@ -142,10 +135,7 @@ export const ChatInput = forwardRef<ChatInputRef, ChatInputProps>(({ onSend }, r
           aria-label="전송"
           disabled={!value.trim()}
         >
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <line x1="22" y1="2" x2="11" y2="13"></line>
-            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
-          </svg>
+          <SendIcon size={16} />
         </button>
       </div>
     </form>

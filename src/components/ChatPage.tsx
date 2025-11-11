@@ -4,6 +4,7 @@ import { ChatInput } from './ChatInput'
 import Sidebar, { ItineraryItem } from './Sidebar'
 import { useChatFlow } from '../features/chat/hooks/useChatFlow'
 import { useChatScroll } from '../features/chat/hooks/useChatScroll'
+import { MenuIcon, ShareIcon, PlusIcon, TrashIcon, ScrollDownIcon } from './icons'
 import '../chat.css'
 
 export default function ChatPage(): JSX.Element {
@@ -90,11 +91,7 @@ export default function ChatPage(): JSX.Element {
               aria-expanded={menuOpen}
               onClick={() => setMenuOpen(!menuOpen)}
             >
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <circle cx="5" cy="12" r="1"></circle>
-                <circle cx="12" cy="12" r="1"></circle>
-                <circle cx="19" cy="12" r="1"></circle>
-              </svg>
+              <MenuIcon size={20} />
             </button>
             {menuOpen && (
               <div className="chat__dropdown">
@@ -102,33 +99,21 @@ export default function ChatPage(): JSX.Element {
                   className="chat__dropdownItem"
                   onClick={handleShare}
                 >
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <circle cx="18" cy="5" r="3"></circle>
-                    <circle cx="6" cy="12" r="3"></circle>
-                    <circle cx="18" cy="19" r="3"></circle>
-                    <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
-                    <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
-                  </svg>
+                  <ShareIcon size={16} />
                   <span>공유하기</span>
                 </button>
                 <button 
                   className="chat__dropdownItem"
                   onClick={handleNewTrip}
                 >
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <line x1="12" y1="5" x2="12" y2="19"></line>
-                    <line x1="5" y1="12" x2="19" y2="12"></line>
-                  </svg>
+                  <PlusIcon size={16} />
                   <span>새 대화</span>
                 </button>
                 <button 
                   className="chat__dropdownItem chat__dropdownItem--danger"
                   onClick={handleDelete}
                 >
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <polyline points="3 6 5 6 21 6"></polyline>
-                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
-                  </svg>
+                  <TrashIcon size={16} />
                   <span>삭제</span>
                 </button>
               </div>
@@ -169,10 +154,7 @@ export default function ChatPage(): JSX.Element {
             onClick={handleScrollToBottom}
             aria-label="최하단으로 이동"
           >
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M12 5v14"></path>
-              <path d="M19 12l-7 7-7-7"></path>
-            </svg>
+            <ScrollDownIcon size={20} />
           </button>
         )}
       </div>

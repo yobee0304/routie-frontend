@@ -1,4 +1,5 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
+import { ChevronDownIcon, SettingsIcon, CollapseIcon } from './icons'
 
 export interface ItineraryItem {
   id: string
@@ -57,12 +58,7 @@ export default function Sidebar({ items, favorites = [], recommendations = [], o
             onClick={onToggleCollapse}
             aria-label="사이드바 접기"
           >
-            <img
-              src="/icon-collapse.svg"
-              alt="접기"
-              width={20}
-              height={20}
-            />
+            <CollapseIcon size={20} />
           </button>
         )}
       </div>
@@ -77,16 +73,11 @@ export default function Sidebar({ items, favorites = [], recommendations = [], o
           >
             <span className="sidebar__sectionIcon" aria-hidden>✈️</span>
             <span>내 여행</span>
-            <svg 
+            <ChevronDownIcon
+              size={16}
+              expanded={isTripsExpanded}
               className={`sidebar__sectionChevron ${isTripsExpanded ? 'sidebar__sectionChevron--expanded' : ''}`}
-              width="16" 
-              height="16" 
-              viewBox="0 0 24 24" 
-              fill="none" 
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <polyline points="6 9 12 15 18 9" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-            </svg>
+            />
           </button>
           {isTripsExpanded && (
             <ul className="sidebar__list">
@@ -118,16 +109,11 @@ export default function Sidebar({ items, favorites = [], recommendations = [], o
           >
             <span className="sidebar__sectionIcon" aria-hidden>⭐</span>
             <span>즐겨찾기</span>
-            <svg 
+            <ChevronDownIcon
+              size={16}
+              expanded={isFavoritesExpanded}
               className={`sidebar__sectionChevron ${isFavoritesExpanded ? 'sidebar__sectionChevron--expanded' : ''}`}
-              width="16" 
-              height="16" 
-              viewBox="0 0 24 24" 
-              fill="none" 
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <polyline points="6 9 12 15 18 9" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-            </svg>
+            />
           </button>
           {isFavoritesExpanded && (
             <ul className="sidebar__list">
@@ -165,16 +151,11 @@ export default function Sidebar({ items, favorites = [], recommendations = [], o
           >
             <span className="sidebar__sectionIcon" aria-hidden>🔥</span>
             <span>추천 여행지</span>
-            <svg 
+            <ChevronDownIcon
+              size={16}
+              expanded={isRecommendationsExpanded}
               className={`sidebar__sectionChevron ${isRecommendationsExpanded ? 'sidebar__sectionChevron--expanded' : ''}`}
-              width="16" 
-              height="16" 
-              viewBox="0 0 24 24" 
-              fill="none" 
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <polyline points="6 9 12 15 18 9" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-            </svg>
+            />
           </button>
           {isRecommendationsExpanded && (
             <ul className="sidebar__list">
@@ -217,10 +198,7 @@ export default function Sidebar({ items, favorites = [], recommendations = [], o
         {!collapsed && (
           <button className="sidebar__settings" aria-label="설정 열기">
             <span className="sidebar__settingsIcon" aria-hidden>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z" stroke="currentColor" strokeWidth="1.5"/>
-                <path d="M19.4 15.5a7.96 7.96 0 0 0 .24-1.99l2-1.16-2-3.46-2 .58a8.03 8.03 0 0 0-1.72-1l-.27-2.06h-4l-.27 2.06c-.6.24-1.18.56-1.72 1l-2-.58-2 3.46 2 1.16c-.03.66.05 1.33.24 1.99l-1.59 1.59 2.83 2.83 1.59-1.59c.62.3 1.29.5 1.99.6l.95 1.94h3l.95-1.94c.7-.1 1.37-.3 1.99-.6l1.59 1.59 2.83-2.83-1.59-1.59Z" stroke="currentColor" strokeWidth="1.5"/>
-              </svg>
+              <SettingsIcon size={16} />
             </span>
             <span>설정</span>
           </button>
