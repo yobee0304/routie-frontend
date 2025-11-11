@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { ChatMessage } from './ChatMessage'
 import { ChatInput } from './ChatInput'
 import Sidebar, { ItineraryItem } from './Sidebar'
@@ -42,6 +42,7 @@ export default function ChatPage(): JSX.Element {
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
+  const menuRef = useRef<HTMLDivElement | null>(null)
 
   function handleNewTrip() {
     resetConversation()
@@ -62,6 +63,32 @@ export default function ChatPage(): JSX.Element {
   function handleScrollToBottom() {
     scrollToBottom()
   }
+
+  useEffect(() => {
+    if (!menuOpen) {
+      return
+    }
+
+    const handleClickOutside = (event: MouseEvent) => {
+      if (!menuRef.current) return
+      if (menuRef.current.contains(event.target as Node)) return
+      setMenuOpen(false)
+    }
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setMenuOpen(false)
+      }
+    }
+
+    document.addEventListener('mousedown', handleClickOutside)
+    document.addEventListener('keydown', handleKeyDown)
+
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside)
+      document.removeEventListener('keydown', handleKeyDown)
+    }
+  }, [menuOpen])
 
   return (
     <div className={`layout ${sidebarCollapsed ? 'is-collapsed' : ''} ${sidebarOpen ? 'is-sidebarOpen' : ''}`}>
@@ -84,7 +111,7 @@ export default function ChatPage(): JSX.Element {
             <span className="chat__title">새 여행</span>
           </div>
           <div className="chat__spacer" />
-          <div className="chat__menuContainer">
+          <div className="chat__menuContainer" ref={menuRef}>
             <button 
               className="chat__menuButton" 
               aria-label="메뉴 열기"
