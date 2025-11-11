@@ -6,7 +6,28 @@
       <stop offset="100%" stop-color="#7C5CFF"/>
     </linearGradient>
   </defs>
-  <rect x="12" y="12" width="104" height="104" rx="28" fill="url(#bg)"/>
-  <circle cx="96" cy="34" r="5" fill="#FFE082" opacity="0.95"/>
-  <path d="M28 64 L100 50 L72 78 L60 74 L46 86 Z" fill="#FFFFFF"/>
+  <!-- 더 둥근 사각형 배경 -->
+  <rect x="12" y="12" width="104" height="104" rx="32" fill="url(#bg)"/>
+  <!-- 목적지/태양 포인트 -->
+  <circle cx="96" cy="34" r="7" fill="#FFE082" opacity="0.95"/>
+  <!-- 둥글둥글한 종이비행기 (약간 아래로 이동) -->
+  <path
+    d="
+      M34 76
+      Q36 66 48 62
+      Q60 58 72 56
+      L94 52
+      Q98 51 100 54
+      Q101 57 98 60
+      L76 78
+      Q72 81 67 80
+      L59 78
+      Q55 77 52 79
+      L42 88
+      Q39 91 36 89
+      Q31 85 34 76
+      Z
+    "
+    fill="#FFFFFF"
+  />
 </svg>

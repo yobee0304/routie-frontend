@@ -46,10 +46,10 @@ export default function Sidebar({ items, favorites = [], recommendations = [], o
               onClick={onToggleCollapse}
               aria-label="사이드바 펼치기"
             >
-              <img className="sidebar__logo" src="/logo-mark.svg?v=4" alt="Routie 로고" width={28} height={28} />
+              <img className="sidebar__logo" src="/logo-mark.svg?v=4" alt="Routie 로고" width={40} height={40} />
             </button>
           ) : (
-            <img className="sidebar__logoWithText" src="/logo-with-text.svg" alt="Routie" height={32} />
+            <img className="sidebar__logoWithText" src="/logo-with-text.svg" alt="Routie" height={40} />
           )}
         </div>
         {!collapsed && (

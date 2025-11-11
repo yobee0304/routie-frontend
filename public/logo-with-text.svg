@@ -11,14 +11,30 @@
       <stop offset="100%" stop-color="#7C5CFF"/>
     </linearGradient>
   </defs>
-  <!-- 로고 아이콘 (logo-mark.svg와 동일하게 28x28로 스케일링) -->
-  <g transform="translate(0, 0)">
-    <rect x="0" y="0" width="28" height="28" rx="7.5" fill="url(#bg-logo-text)"/>
-    <circle cx="22.6" cy="5.9" r="1.35" fill="#FFE082" opacity="0.95"/>
-    <path d="M4.3 14 L23.7 10.2 L16.2 17.8 L12.9 16.7 L9.2 19.9 Z" fill="#FFFFFF"/>
+  <!-- 로고 아이콘 (logo-mark.svg와 동일한 128x128을 28x28로 스케일링) -->
+  <g transform="scale(0.219)">
+    <rect x="12" y="12" width="104" height="104" rx="32" fill="url(#bg-logo-text)"/>
+    <circle cx="96" cy="34" r="7" fill="#FFE082" opacity="0.95"/>
+    <path
+      d="
+        M34 76
+        Q36 66 48 62
+        Q60 58 72 56
+        L94 52
+        Q98 51 100 54
+        Q101 57 98 60
+        L76 78
+        Q72 81 67 80
+        L59 78
+        Q55 77 52 79
+        L42 88
+        Q39 91 36 89
+        Q31 85 34 76
+        Z
+      "
+      fill="#FFFFFF"
+    />
   </g>
   <!-- Routie 텍스트 (그라데이션 적용) -->
-  <text x="36" y="20" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="url(#text-gradient)">Routie</text>
+  <text x="30" y="20" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="url(#text-gradient)">Routie</text>
 </svg>
-
-
