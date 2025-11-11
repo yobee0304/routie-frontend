@@ -22,12 +22,11 @@ export function ChatMessage({
 }: ChatMessageProps): JSX.Element {
   const [displayedText, setDisplayedText] = useState('')
   const [isTyping, setIsTyping] = useState(role === 'assistant')
-  const [displayedOptions, setDisplayedOptions] = useState<string[]>([])
-
+  const [hoveredOption, setHoveredOption] = useState<string | null>(null)
+  const [hoveredFlight, setHoveredFlight] = useState<string | null>(null)
   useEffect(() => {
     if (role !== 'assistant') {
       setDisplayedText(content)
-      setDisplayedOptions([])
       onTypingChange?.(false)
       return
     }
@@ -35,11 +34,8 @@ export function ChatMessage({
     setIsTyping(true)
     onTypingChange?.(true)
     setDisplayedText('')
-    setDisplayedOptions([])
     
     let currentIndex = 0
-    let optionInterval: ReturnType<typeof setInterval> | null = null
-    
     const typingInterval = setInterval(() => {
       if (currentIndex < content.length) {
         setDisplayedText(content.slice(0, currentIndex + 1))
@@ -48,32 +44,11 @@ export function ChatMessage({
         setIsTyping(false)
         clearInterval(typingInterval)
         onTypingChange?.(false)
-        
-        // 텍스트 타이핑 완료 후 옵션들을 차례대로 표시
-        if (options && options.length > 0) {
-          setDisplayedOptions([]) // 초기화
-          let optionIndex = 0
-          optionInterval = setInterval(() => {
-            if (optionIndex < options.length) {
-              setDisplayedOptions((prev) => {
-                // 중복 방지
-                if (prev.includes(options[optionIndex])) {
-                  return prev
-                }
-                return [...prev, options[optionIndex]]
-              })
-              optionIndex++
-            } else {
-              if (optionInterval) clearInterval(optionInterval)
-            }
-          }, 500) // 500ms마다 하나씩
-        }
       }
     }, 30) // 30ms마다 한 글자씩
 
     return () => {
       clearInterval(typingInterval)
-      if (optionInterval) clearInterval(optionInterval)
       onTypingChange?.(false)
     }
   }, [content, role, options, onTypingChange])
@@ -120,15 +95,21 @@ export function ChatMessage({
             {role === 'assistant' ? formatText(content) : content}
             {!isTyping && options && options.length > 0 && (
               <div className="msg__options">
-                {(displayedOptions.length > 0 ? displayedOptions : options).map((option) => (
-                  <button
-                    key={option}
-                    className="msg__optionButton"
-                    onClick={() => onOptionSelect?.(option)}
-                  >
-                    {option}
-                  </button>
-                ))}
+                {options
+                  .map((option) => option.trim())
+                  .filter((option) => option.length > 0)
+                  .map((option) => (
+                    <button
+                      key={option}
+                      type="button"
+                      className={`msg__optionButton ${hoveredOption === option ? 'msg__optionButton--hover' : ''}`}
+                      onMouseEnter={() => setHoveredOption(option)}
+                      onMouseLeave={() => setHoveredOption(null)}
+                      onClick={() => onOptionSelect?.(option)}
+                    >
+                      {option}
+                    </button>
+                  ))}
               </div>
             )}
             {!isTyping && flightOptions && flightOptions.length > 0 && (
@@ -136,7 +117,10 @@ export function ChatMessage({
                 {flightOptions.map((flight) => (
                   <button
                     key={flight.id}
-                    className="msg__flightButton"
+                    type="button"
+                    className={`msg__flightButton ${hoveredFlight === flight.id ? 'msg__flightButton--hover' : ''}`}
+                    onMouseEnter={() => setHoveredFlight(flight.id)}
+                    onMouseLeave={() => setHoveredFlight(null)}
                     onClick={() => onFlightSelect?.(flight.id)}
                   >
                     <div className="msg__flightHeader">

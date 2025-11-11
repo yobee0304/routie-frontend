@@ -308,7 +308,8 @@
   width: 100%;
 }
 
-.msg__optionButton:hover {
+.msg__optionButton:hover,
+.msg__optionButton--hover {
   background: var(--brand-gradient) !important;
   color: white !important;
   border-color: transparent !important;
@@ -316,7 +317,8 @@
   box-shadow: 0 2px 8px rgba(59, 168, 255, 0.3);
 }
 
-.msg__optionButton:active {
+.msg__optionButton:active,
+.msg__optionButton--hover:active {
   background: var(--brand-gradient) !important;
   color: white !important;
   transform: translateY(0);
@@ -342,13 +344,15 @@
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
 }
 
-.msg__flightButton:hover {
+.msg__flightButton:hover,
+.msg__flightButton--hover {
   border-color: var(--brand-sky);
   box-shadow: 0 4px 12px rgba(59, 168, 255, 0.15);
   transform: translateY(-2px);
 }
 
-.msg__flightButton:active {
+.msg__flightButton:active,
+.msg__flightButton--hover:active {
   transform: translateY(0);
 }
 
