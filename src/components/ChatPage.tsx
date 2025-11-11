@@ -42,7 +42,10 @@ export default function ChatPage(): JSX.Element {
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
-  const [isAssistantTyping, setIsAssistantTyping] = useState(false)
+  const [isAssistantTyping, setIsAssistantTyping] = useState(() => {
+    const lastMessage = messages[messages.length - 1]
+    return lastMessage?.role === 'assistant'
+  })
   const menuRef = useRef<HTMLDivElement | null>(null)
 
   function handleNewTrip() {
@@ -106,6 +109,13 @@ export default function ChatPage(): JSX.Element {
       document.removeEventListener('keydown', handleKeyDown)
     }
   }, [menuOpen])
+
+  useEffect(() => {
+    const lastMessage = messages[messages.length - 1]
+    if (lastMessage?.role === 'assistant') {
+      setIsAssistantTyping(true)
+    }
+  }, [messages])
 
   return (
     <div className={`layout ${sidebarCollapsed ? 'is-collapsed' : ''} ${sidebarOpen ? 'is-sidebarOpen' : ''}`}>

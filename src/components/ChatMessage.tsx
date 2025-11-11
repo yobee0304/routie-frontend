@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { ChatRole, FlightOption } from '../features/chat/types'
 
 export interface ChatMessageProps {
@@ -38,7 +38,7 @@ export function ChatMessage({
     setDisplayedOptions([])
     
     let currentIndex = 0
-    let optionInterval: NodeJS.Timeout | null = null
+    let optionInterval: ReturnType<typeof setInterval> | null = null
     
     const typingInterval = setInterval(() => {
       if (currentIndex < content.length) {
@@ -120,7 +120,7 @@ export function ChatMessage({
             {role === 'assistant' ? formatText(content) : content}
             {!isTyping && options && options.length > 0 && (
               <div className="msg__options">
-                {options.map((option, index) => (
+                {(displayedOptions.length > 0 ? displayedOptions : options).map((option) => (
                   <button
                     key={option}
                     className="msg__optionButton"

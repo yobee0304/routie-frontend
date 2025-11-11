@@ -28,9 +28,10 @@ Routie/
 ├─ public/                    # 정적 리소스(SVG 아이콘 등)
 ├─ src/
 │  ├─ components/
-│  │  ├─ ChatPage.tsx        # 메인 레이아웃/상태/흐름 제어
+│  │  ├─ ChatPage.tsx        # 메인 레이아웃/헤더 메뉴/전송 제어
 │  │  ├─ ChatMessage.tsx     # 메시지 버블(타이핑/옵션 버튼/하이라이트)
-│  │  └─ ChatInput.tsx       # 입력창(IME/Shift+Enter/자동높이)
+│  │  └─ ChatInput.tsx       # 입력창(IME/Shift+Enter/자동높이/전송 잠금)
+│  ├─ features/chat/         # 도메인 로직(상태, 서비스, 타입)
 │  ├─ chat.css               # 전체 스타일(테마/반응형/애니메이션)
 │  ├─ App.tsx, main.tsx      # 엔트리
 │  └─ index.css              # 글로벌 변수/리셋
@@ -38,6 +39,18 @@ Routie/
 ├─ vite.config.ts
 └─ tsconfig*.json
 ```
+
+## 핵심 구조 & 패턴
+
+- **도메인 분리**: `features/chat` 디렉터리에서 채팅 흐름과 서비스 로직을 모두 관리
+  - `useChatFlow`는 전체 대화 상태, 단계(step), 옵션 선택 처리, 초기화 로직을 제공
+  - `useChatScroll`은 스크롤 상태/자동 스크롤/최하단 버튼 노출을 일괄 관리
+- **프레젠테이션 계층**: `components` 폴더는 UI와 이벤트만 담당
+  - `ChatPage`는 사이드바/헤더/메뉴/오버레이를 포함한 화면 조립
+  - `ChatMessage`는 타이핑 애니메이션과 옵션 버튼 노출을 담당하며, 타이핑 진행 여부를 부모에 알림
+  - `ChatInput`은 IME/Shift+Enter 대응과 전송 버튼 비활성화 상태를 처리
+- **UI 상태 보호**: 어시스턴트가 답변을 출력하는 동안 `ChatInput` 전송 기능을 자동으로 잠가 연속 전송을 방지
+- **SVG/아이콘 관리**: `components/icons`에서 공용 아이콘 컴포넌트를 모듈화해 재사용
 
 ## 구현 기능(요약)
 
@@ -54,6 +67,7 @@ Routie/
   - textarea 자동 높이, Shift+Enter 줄바꿈, Enter 전송
   - 한국어 IME 조합 중 중복 전송 방지(onCompositionStart/End)
   - 플러스/마이크/원형 전송 버튼 UI
+  - 어시스턴트 타이핑이 끝날 때까지 전송 버튼/Enter 전송 잠금(연속 전송 방지)
 - 흐름(Flow)
   1) 나라 → 2) 도시 → 3) 일수 → 4) 비행편(3개 샘플 선택) → 5) 참고사항 → 6) 최종 일정 출력
   - "도쿄" 입력 시 4일 추천 문구(하이라이트 포함)
