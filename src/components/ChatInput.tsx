@@ -3,13 +3,14 @@ import { PlusIcon, MicIcon, SendIcon } from './icons'
 
 export interface ChatInputProps {
   onSend: (text: string) => void
+  isSendDisabled?: boolean
 }
 
 export interface ChatInputRef {
   setValue: (value: string) => void
 }
 
-export const ChatInput = forwardRef<ChatInputRef, ChatInputProps>(({ onSend }, ref) => {
+export const ChatInput = forwardRef<ChatInputRef, ChatInputProps>(({ onSend, isSendDisabled = false }, ref) => {
   const [value, setValue] = useState('')
   const isSubmittingRef = useRef(false)
   const isComposingRef = useRef(false)
@@ -19,7 +20,7 @@ export const ChatInput = forwardRef<ChatInputRef, ChatInputProps>(({ onSend }, r
     e.stopPropagation()
     
     // 이미 전송 중이면 무시
-    if (isSubmittingRef.current) return
+    if (isSubmittingRef.current || isSendDisabled) return
     
     const text = value.trim()
     if (!text) return
@@ -65,7 +66,7 @@ export const ChatInput = forwardRef<ChatInputRef, ChatInputProps>(({ onSend }, r
       e.stopPropagation()
       
       // 이미 전송 중이면 무시
-      if (isSubmittingRef.current) return
+      if (isSubmittingRef.current || isSendDisabled) return
       
       const text = value.trim()
       if (!text) return
@@ -126,6 +127,7 @@ export const ChatInput = forwardRef<ChatInputRef, ChatInputProps>(({ onSend }, r
           type="button"
           className="chat__inputIcon" 
           aria-label="음성 입력"
+          disabled={isSendDisabled}
         >
           <MicIcon size={16} />
         </button>
@@ -133,7 +135,7 @@ export const ChatInput = forwardRef<ChatInputRef, ChatInputProps>(({ onSend }, r
           className="chat__inputIcon chat__inputIcon--send" 
           type="submit" 
           aria-label="전송"
-          disabled={!value.trim()}
+          disabled={isSendDisabled || !value.trim()}
         >
           <SendIcon size={16} />
         </button>

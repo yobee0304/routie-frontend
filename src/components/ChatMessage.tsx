@@ -8,9 +8,18 @@ export interface ChatMessageProps {
   flightOptions?: FlightOption[]
   onOptionSelect?: (option: string) => void
   onFlightSelect?: (flightId: string) => void
+  onTypingChange?: (isTyping: boolean) => void
 }
 
-export function ChatMessage({ role, content, options, flightOptions, onOptionSelect, onFlightSelect }: ChatMessageProps): JSX.Element {
+export function ChatMessage({
+  role,
+  content,
+  options,
+  flightOptions,
+  onOptionSelect,
+  onFlightSelect,
+  onTypingChange,
+}: ChatMessageProps): JSX.Element {
   const [displayedText, setDisplayedText] = useState('')
   const [isTyping, setIsTyping] = useState(role === 'assistant')
   const [displayedOptions, setDisplayedOptions] = useState<string[]>([])
@@ -19,10 +28,12 @@ export function ChatMessage({ role, content, options, flightOptions, onOptionSel
     if (role !== 'assistant') {
       setDisplayedText(content)
       setDisplayedOptions([])
+      onTypingChange?.(false)
       return
     }
 
     setIsTyping(true)
+    onTypingChange?.(true)
     setDisplayedText('')
     setDisplayedOptions([])
     
@@ -36,6 +47,7 @@ export function ChatMessage({ role, content, options, flightOptions, onOptionSel
       } else {
         setIsTyping(false)
         clearInterval(typingInterval)
+        onTypingChange?.(false)
         
         // 텍스트 타이핑 완료 후 옵션들을 차례대로 표시
         if (options && options.length > 0) {
@@ -62,8 +74,9 @@ export function ChatMessage({ role, content, options, flightOptions, onOptionSel
     return () => {
       clearInterval(typingInterval)
       if (optionInterval) clearInterval(optionInterval)
+      onTypingChange?.(false)
     }
-  }, [content, role, options])
+  }, [content, role, options, onTypingChange])
 
   // 텍스트에서 **텍스트** 형식을 <strong>태그로 변환
   function formatText(text: string): (string | JSX.Element)[] {

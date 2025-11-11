@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { ChatMessage } from './ChatMessage'
 import { ChatInput } from './ChatInput'
 import Sidebar, { ItineraryItem } from './Sidebar'
@@ -42,12 +42,14 @@ export default function ChatPage(): JSX.Element {
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
+  const [isAssistantTyping, setIsAssistantTyping] = useState(false)
   const menuRef = useRef<HTMLDivElement | null>(null)
 
   function handleNewTrip() {
     resetConversation()
     resetScroll()
     setMenuOpen(false)
+    setIsAssistantTyping(true)
   }
 
   function handleShare() {
@@ -62,6 +64,21 @@ export default function ChatPage(): JSX.Element {
 
   function handleScrollToBottom() {
     scrollToBottom()
+  }
+
+  function handleSendMessage(text: string) {
+    setIsAssistantTyping(true)
+    sendUserMessage(text)
+  }
+
+  function handleSelectCity(option: string) {
+    setIsAssistantTyping(true)
+    selectCity(option)
+  }
+
+  function handleSelectFlight(id: string) {
+    setIsAssistantTyping(true)
+    selectFlight(id)
   }
 
   useEffect(() => {
@@ -164,15 +181,16 @@ export default function ChatPage(): JSX.Element {
                 content={m.content}
                 options={m.options}
                 flightOptions={m.flightOptions}
-                onOptionSelect={selectCity}
-                onFlightSelect={selectFlight}
+                onOptionSelect={handleSelectCity}
+                onFlightSelect={handleSelectFlight}
+                onTypingChange={m.role === 'assistant' ? setIsAssistantTyping : undefined}
               />
             ))}
           </ul>
         </main>
 
         <footer className="chat__footer">
-          <ChatInput onSend={sendUserMessage} />
+          <ChatInput onSend={handleSendMessage} isSendDisabled={isAssistantTyping} />
         </footer>
 
         {showScrollToBottom && (
