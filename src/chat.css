@@ -223,14 +223,16 @@
 }
 
 .msg__optionButton:hover {
-  background: var(--brand-gradient);
-  color: white;
-  border-color: transparent;
+  background: var(--brand-gradient) !important;
+  color: white !important;
+  border-color: transparent !important;
   transform: translateY(-1px);
   box-shadow: 0 2px 8px rgba(59, 168, 255, 0.3);
 }
 
 .msg__optionButton:active {
+  background: var(--brand-gradient) !important;
+  color: white !important;
   transform: translateY(0);
 }
 

@@ -1,14 +1,5 @@
 import React, { useState, useEffect } from 'react'
-
-export type ChatRole = 'user' | 'assistant'
-
-export interface FlightOption {
-  id: string
-  airline: string
-  departure: string
-  return: string
-  price: string
-}
+import { ChatRole, FlightOption } from '../features/chat/types'
 
 export interface ChatMessageProps {
   role: ChatRole
