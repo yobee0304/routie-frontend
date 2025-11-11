@@ -71,15 +71,88 @@
 
 .chat__spacer { flex: 1; }
 
-.chat__newTrip {
-  padding: 6px 12px;
-  border-radius: 10px;
-  border: 1px solid rgba(255,255,255,0.35);
-  background: white;
-  color: var(--brand-sky-600);
-  font-weight: 700;
+.chat__menuContainer {
+  position: relative;
   flex-shrink: 0;
   margin-left: auto;
+}
+
+.chat__menuButton {
+  width: 32px;
+  height: 32px;
+  border-radius: 12px;
+  border: none;
+  background: transparent;
+  color: white;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+  outline: none;
+}
+
+.chat__menuButton:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.chat__menuButton:active {
+  transform: scale(0.95);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.chat__menuButton:focus {
+  outline: none;
+  background: transparent;
+}
+
+.chat__dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  min-width: 160px;
+  padding: 8px;
+  z-index: 1000;
+  animation: slideDown 0.2s ease;
+}
+
+.chat__dropdownItem {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  transition: background 0.2s ease;
+}
+
+.chat__dropdownItem:hover {
+  background: var(--surface-2);
+}
+
+.chat__dropdownItem--danger {
+  color: #ef4444;
+}
+
+.chat__dropdownItem--danger:hover {
+  background: rgba(239, 68, 68, 0.1);
+  color: #dc2626;
+}
+
+.chat__dropdownItem svg {
+  flex-shrink: 0;
 }
 
 .chat__main {
@@ -513,12 +586,13 @@
 }
 .sidebar--collapsed .sidebar__content { opacity: 0; pointer-events: none; height: 0; overflow: hidden; transform: translateY(-6px); }
 .sidebar__section { 
-  padding: 12px;
+  padding: 20px 12px;
 }
 .sidebar__sectionTitle { 
   font-weight: 700; 
   color: var(--text-weak); 
-  margin-bottom: 8px; 
+  margin-bottom: 12px; 
+  padding: 4px 0;
   display: flex; 
   align-items: center; 
   gap: 6px;
@@ -559,6 +633,12 @@
   display: grid; 
   gap: 8px;
   animation: slideDown 0.2s ease;
+}
+.sidebar__empty {
+  padding: 12px;
+  text-align: center;
+  color: var(--text-weak);
+  font-size: 13px;
 }
 @keyframes slideDown {
   from {

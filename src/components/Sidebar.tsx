@@ -9,6 +9,8 @@ export interface ItineraryItem {
 
 export interface SidebarProps {
   items: ItineraryItem[]
+  favorites?: ItineraryItem[]
+  recommendations?: ItineraryItem[]
   onSelect: (id: string) => void
   user?: { name: string; email: string }
   collapsed?: boolean
@@ -21,12 +23,17 @@ function getCountryFlag(country: string): string {
     KR: '🇰🇷',
     FR: '🇫🇷',
     GB: '🇬🇧',
+    ID: '🇮🇩',
+    TW: '🇹🇼',
+    TH: '🇹🇭',
   }
   return flags[country] || flags.KR
 }
 
-export default function Sidebar({ items, onSelect, user, collapsed, onToggleCollapse }: SidebarProps): JSX.Element {
+export default function Sidebar({ items, favorites = [], recommendations = [], onSelect, user, collapsed, onToggleCollapse }: SidebarProps): JSX.Element {
   const [isTripsExpanded, setIsTripsExpanded] = useState(true)
+  const [isFavoritesExpanded, setIsFavoritesExpanded] = useState(false)
+  const [isRecommendationsExpanded, setIsRecommendationsExpanded] = useState(false)
 
   return (
     <aside className={`sidebar ${collapsed ? 'sidebar--collapsed' : ''}`} aria-label="여행 일정 목록">
@@ -98,6 +105,100 @@ export default function Sidebar({ items, onSelect, user, collapsed, onToggleColl
                   </button>
                 </li>
               ))}
+            </ul>
+          )}
+        </div>
+
+        <div className="sidebar__section">
+          <button 
+            className="sidebar__sectionTitle"
+            onClick={() => setIsFavoritesExpanded(!isFavoritesExpanded)}
+            aria-label={`즐겨찾기 ${isFavoritesExpanded ? '접기' : '펼치기'}`}
+            aria-expanded={isFavoritesExpanded}
+          >
+            <span className="sidebar__sectionIcon" aria-hidden>⭐</span>
+            <span>즐겨찾기</span>
+            <svg 
+              className={`sidebar__sectionChevron ${isFavoritesExpanded ? 'sidebar__sectionChevron--expanded' : ''}`}
+              width="16" 
+              height="16" 
+              viewBox="0 0 24 24" 
+              fill="none" 
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <polyline points="6 9 12 15 18 9" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+            </svg>
+          </button>
+          {isFavoritesExpanded && (
+            <ul className="sidebar__list">
+              {favorites.length > 0 ? (
+                favorites.map((it) => (
+                  <li key={it.id}>
+                    <button 
+                      className="sidebar__item" 
+                      onClick={() => onSelect(it.id)}
+                      aria-label={`${it.title} 열기`}
+                    >
+                      <span className="sidebar__itemIcon" aria-hidden>{getCountryFlag(it.country || 'KR')}</span>
+                      <div className="sidebar__itemContent">
+                        <span className="sidebar__itemTitle">{it.title}</span>
+                        <span className="sidebar__itemDates">{it.dates}</span>
+                      </div>
+                    </button>
+                  </li>
+                ))
+              ) : (
+                <li className="sidebar__empty">
+                  <span>즐겨찾기한 여행이 없습니다</span>
+                </li>
+              )}
+            </ul>
+          )}
+        </div>
+
+        <div className="sidebar__section">
+          <button 
+            className="sidebar__sectionTitle"
+            onClick={() => setIsRecommendationsExpanded(!isRecommendationsExpanded)}
+            aria-label={`추천 여행지 ${isRecommendationsExpanded ? '접기' : '펼치기'}`}
+            aria-expanded={isRecommendationsExpanded}
+          >
+            <span className="sidebar__sectionIcon" aria-hidden>🔥</span>
+            <span>추천 여행지</span>
+            <svg 
+              className={`sidebar__sectionChevron ${isRecommendationsExpanded ? 'sidebar__sectionChevron--expanded' : ''}`}
+              width="16" 
+              height="16" 
+              viewBox="0 0 24 24" 
+              fill="none" 
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <polyline points="6 9 12 15 18 9" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+            </svg>
+          </button>
+          {isRecommendationsExpanded && (
+            <ul className="sidebar__list">
+              {recommendations.length > 0 ? (
+                recommendations.map((it) => (
+                  <li key={it.id}>
+                    <button 
+                      className="sidebar__item" 
+                      onClick={() => onSelect(it.id)}
+                      aria-label={`${it.title} 열기`}
+                    >
+                      <span className="sidebar__itemIcon" aria-hidden>{getCountryFlag(it.country || 'KR')}</span>
+                      <div className="sidebar__itemContent">
+                        <span className="sidebar__itemTitle">{it.title}</span>
+                        <span className="sidebar__itemDates">{it.dates}</span>
+                      </div>
+                    </button>
+                  </li>
+                ))
+              ) : (
+                <li className="sidebar__empty">
+                  <span>추천 여행지가 없습니다</span>
+                </li>
+              )}
             </ul>
           )}
         </div>
