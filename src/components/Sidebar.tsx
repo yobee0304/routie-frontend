@@ -58,7 +58,7 @@ export default function Sidebar({ items, favorites = [], recommendations = [], o
             onClick={onToggleCollapse}
             aria-label="사이드바 접기"
           >
-            <CollapseIcon size={20} />
+            <CollapseIcon size={24} />
           </button>
         )}
       </div>

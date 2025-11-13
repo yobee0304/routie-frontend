@@ -599,7 +599,7 @@
   transition: none;
 }
 .sidebar__title { font-weight: 700; color: var(--text); }
-.sidebar__collapse { border: 1px solid var(--border); background: var(--surface-2); border-radius: 8px; padding: 4px; cursor: pointer; display: grid; place-items: center; }
+.sidebar__collapse { border: none; background: transparent; border-radius: 8px; padding: 4px; cursor: pointer; display: grid; place-items: center; }
 .sidebar__content { 
   opacity: 1; 
   transition: opacity 0.25s ease, transform 0.25s ease; 
