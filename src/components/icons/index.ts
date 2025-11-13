@@ -10,4 +10,7 @@ export { SendIcon } from './SendIcon'
 export { SettingsIcon, type SettingsIconProps } from './SettingsIcon'
 export { CollapseIcon, type CollapseIconProps } from './CollapseIcon'
 export { ExpandIcon, type ExpandIconProps } from './ExpandIcon'
+export { MyTripsIcon, type MyTripsIconProps } from './MyTripsIcon'
+export { FavoritesIcon, type FavoritesIconProps } from './FavoritesIcon'
+export { RecommendationsIcon, type RecommendationsIconProps } from './RecommendationsIcon'
 

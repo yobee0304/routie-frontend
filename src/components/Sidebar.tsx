@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ChevronDownIcon, SettingsIcon, CollapseIcon } from './icons'
+import { ChevronDownIcon, SettingsIcon, CollapseIcon, MyTripsIcon, FavoritesIcon, RecommendationsIcon } from './icons'
 
 export interface ItineraryItem {
   id: string
@@ -71,7 +71,9 @@ export default function Sidebar({ items, favorites = [], recommendations = [], o
             aria-label={`내 여행 ${isTripsExpanded ? '접기' : '펼치기'}`}
             aria-expanded={isTripsExpanded}
           >
-            <span className="sidebar__sectionIcon" aria-hidden>✈️</span>
+            <span className="sidebar__sectionIcon" aria-hidden>
+              <MyTripsIcon size={30} />
+            </span>
             <span>내 여행</span>
             <ChevronDownIcon
               size={16}
@@ -107,7 +109,9 @@ export default function Sidebar({ items, favorites = [], recommendations = [], o
             aria-label={`즐겨찾기 ${isFavoritesExpanded ? '접기' : '펼치기'}`}
             aria-expanded={isFavoritesExpanded}
           >
-            <span className="sidebar__sectionIcon" aria-hidden>⭐</span>
+            <span className="sidebar__sectionIcon" aria-hidden>
+              <FavoritesIcon size={30} />
+            </span>
             <span>즐겨찾기</span>
             <ChevronDownIcon
               size={16}
@@ -149,7 +153,9 @@ export default function Sidebar({ items, favorites = [], recommendations = [], o
             aria-label={`추천 여행지 ${isRecommendationsExpanded ? '접기' : '펼치기'}`}
             aria-expanded={isRecommendationsExpanded}
           >
-            <span className="sidebar__sectionIcon" aria-hidden>🔥</span>
+            <span className="sidebar__sectionIcon" aria-hidden>
+              <RecommendationsIcon size={30} />
+            </span>
             <span>추천 여행지</span>
             <ChevronDownIcon
               size={16}
